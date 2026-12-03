@@ -48,3 +48,13 @@ Thumbs.db
 /experiments/kan_weighted/
 /experiments/kan_oversampled_grid/
 /experiments/kan_smote_grid_expanded/
+
+/experiments/kan_paper_style/
+
+/data/catboost_saved_data
+
+# Generated KAN checkpoints and fold outputs
+/model/
+/experiments/kan_paper_style_random_oversampling/fold_*/*
+!/experiments/kan_paper_style_random_oversampling/fold_*/best_params.json
+!/experiments/kan_paper_style_random_oversampling/fold_*/test_metrics.json

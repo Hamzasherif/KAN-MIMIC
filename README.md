@@ -14,6 +14,8 @@ The evaluation uses five patient-grouped outer folds. Patients are kept separate
 
 For the expanded SMOTE search, hyperparameters are selected using group-aware inner cross-validation on the training split. SMOTE is applied to training data only; validation and test data retain their original class balance. The reported test metrics use a classification threshold of 0.50.
 
+The paper-style KAN with random oversampling uses a single KAN layer mapping the input features directly to one output (`width=[input_dim, 1]`), with trainable output scale and bias. Hyperparameters were selected using mean ROC-AUC across three patient-grouped inner validation folds. Random oversampling was applied to training rows only; validation and test data kept their original class balance.
+
 ## Current reference results
 
 Metrics are mean ± population standard deviation across the five outer test folds. The fold partitions are patient-grouped. Threshold-dependent metrics use a threshold of 0.50.
@@ -27,6 +29,7 @@ Metrics are mean ± population standard deviation across the five outer test fol
 | Class-weighted KAN | 0.7417 ± 0.0221 | 0.1714 ± 0.0433 |
 | Oversampled KAN grid | 0.7601 ± 0.0135 | 0.1748 ± 0.0491 |
 | SMOTE KAN expanded grid | 0.7214 ± 0.0342 | 0.1759 ± 0.0632 |
+| Paper-style KAN + random oversampling | 0.7537 ± 0.0162 | 0.1782 ± 0.0508 |
 
 ### Metrics at threshold 0.50
 
@@ -37,10 +40,11 @@ Metrics are mean ± population standard deviation across the five outer test fol
 | Class-weighted KAN | 0.7683 ± 0.1230 | 0.2006 ± 0.0614 | 0.1296 ± 0.0490 | 0.5370 ± 0.1608 | 0.7798 ± 0.1352 |
 | Oversampled KAN grid | 0.7997 ± 0.0493 | 0.2103 ± 0.0440 | 0.1351 ± 0.0393 | 0.5300 ± 0.0934 | 0.8135 ± 0.0562 |
 | SMOTE KAN expanded grid | 0.9219 ± 0.0130 | 0.2096 ± 0.0723 | 0.2051 ± 0.0546 | 0.2253 ± 0.1002 | 0.9570 ± 0.0155 |
+| Paper-style KAN + random oversampling | 0.8154 ± 0.0277 | 0.2291 ± 0.0362 | 0.1461 ± 0.0300 | 0.5575 ± 0.0646 | 0.8285 ± 0.0321 |
 
 The positive-class prevalence averaged 0.0485 ± 0.0046 across the folds. Because the outcome is imbalanced, interpret accuracy alongside PR-AUC, precision, recall, and F1.
 
-CatBoost fold metrics are available in [`docs/catboost_baseline_metrics.csv`](docs/catboost_baseline_metrics.csv). Per-fold KAN outputs are generated under `experiments/` and are excluded from Git; this section records their five-fold summaries.
+CatBoost fold metrics are available in [`docs/catboost_baseline_metrics.csv`](docs/catboost_baseline_metrics.csv). The paper-style KAN fold summaries, best parameters, and test metrics are saved under `experiments/kan_paper_style_random_oversampling/`. Checkpoints, scalers, row-level predictions, and other generated files are excluded from Git.
 
 ## Repository layout
 

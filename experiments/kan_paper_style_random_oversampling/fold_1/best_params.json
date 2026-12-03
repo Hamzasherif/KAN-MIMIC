@@ -1,0 +1,10 @@
+{
+  "grid": 10,
+  "k": 3,
+  "learning_rate": 3e-05,
+  "weight_decay": 1e-05,
+  "batch_size": 64,
+  "selection_metric": "mean 3-fold patient-grouped validation ROC-AUC",
+  "oversampling": "RandomOverSampler-style random duplication of minority rows to the majority count",
+  "search_candidates": 192
+}
