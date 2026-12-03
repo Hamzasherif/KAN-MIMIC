@@ -46,10 +46,6 @@ The positive-class prevalence averaged 0.0485 ± 0.0046 across the folds. Becaus
 
 CatBoost fold metrics are available in [`docs/catboost_baseline_metrics.csv`](docs/catboost_baseline_metrics.csv). The Zhong et al. (2024)-inspired KAN fold summaries, best parameters, and test metrics are saved under `experiments/kan_paper_style_random_oversampling/`. Checkpoints, scalers, row-level predictions, and other generated files are excluded from Git.
 
-## Reference
-
-[1] K. Zhong, Y. Chen, W. Yang, J. Chen, P. Tang, P. Wang, and J. Liu, “Interpretable Disease Prediction Based on Kolmogorov - Arnold Networks,” in *2024 IEEE International Conference on Medical Artificial Intelligence (MedAI)*, Chongqing, China, 2024, pp. 645–650, doi: [10.1109/MedAI62885.2024.00090](https://doi.org/10.1109/MedAI62885.2024.00090).
-
 ## Repository layout
 
 - `configs/` — experiment configuration
@@ -133,3 +129,6 @@ On a Slurm cluster, `train_kan_smote_grid_expanded_fold.sh` is provided as a sta
 - `src/training/train_kan_paper_style.py` — KAN implementation inspired by [“Interpretable Disease Prediction Based on Kolmogorov - Arnold Networks”](https://doi.org/10.1109/MedAI62885.2024.00090) [1]; used for standard and random-oversampling runs
 
 Training scripts write generated results under `experiments/`. Model checkpoints, scalers, row-level predictions, and other generated artifacts are excluded from Git. The five-fold summary, per-fold best parameters, and test metrics for the Zhong et al. (2024)-inspired experiment are tracked for reference.
+
+## References
+[1] K. Zhong, Y. Chen, W. Yang, J. Chen, P. Tang, P. Wang, and J. Liu, “Interpretable Disease Prediction Based on Kolmogorov - Arnold Networks,” in *2024 IEEE International Conference on Medical Artificial Intelligence (MedAI)*, Chongqing, China, 2024, pp. 645–650, doi: [10.1109/MedAI62885.2024.00090](https://doi.org/10.1109/MedAI62885.2024.00090).
